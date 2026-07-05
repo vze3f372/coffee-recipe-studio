@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Recipe Studio</title>
+  <style>
+    :root {
+      --espresso: #24160f;
+      --espresso-2: #321f17;
+      --mocha: #4a2f23;
+      --copper: #c88752;
+      --latte: #f2dfc9;
+      --cream: #fff8ed;
+      --foam: #f8efe2;
+      --sage: #8fa383;
+      --mint: #d7e2d0;
+      --rose: #b77768;
+      --ink: #261811;
+      --muted: #8d7464;
+      --card: rgba(255, 248, 237, 0.86);
+      --card-solid: #fff8ed;
+      --shadow: 0 24px 80px rgba(36, 22, 15, 0.25);
+      --soft-shadow: 0 14px 40px rgba(36, 22, 15, 0.14);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --ring: 0 0 0 4px rgba(200, 135, 82, 0.22);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(200, 135, 82, 0.24), transparent 32rem),
+        radial-gradient(circle at 86% 10%, rgba(143, 163, 131, 0.26), transparent 30rem),
+        linear-gradient(135deg, #fff8ed 0%, #f4dfc4 46%, #ddbe9e 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      background-image:
+        linear-gradient(30deg, rgba(74, 47, 35, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(74, 47, 35, 0.08) 87.5%, rgba(74, 47, 35, 0.08)),
+        linear-gradient(150deg, rgba(74, 47, 35, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(74, 47, 35, 0.08) 87.5%, rgba(74, 47, 35, 0.08)),
+        linear-gradient(30deg, rgba(74, 47, 35, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(74, 47, 35, 0.08) 87.5%, rgba(74, 47, 35, 0.08)),
+        linear-gradient(150deg, rgba(74, 47, 35, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(74, 47, 35, 0.08) 87.5%, rgba(74, 47, 35, 0.08));
+      background-size: 80px 140px;
+      background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+    }
+
+    .app-shell {
+      width: min(1480px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+      position: relative;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      min-height: 250px;
+      padding: 34px;
+      background:
+        linear-gradient(125deg, rgba(36, 22, 15, 0.96), rgba(74, 47, 35, 0.92)),
+        radial-gradient(circle at 80% 0%, rgba(200, 135, 82, 0.55), transparent 34rem);
+      color: var(--cream);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -110px;
+      top: -170px;
+      width: 420px;
+      height: 420px;
+      background:
+        radial-gradient(circle, rgba(255, 248, 237, 0.14) 0 28%, transparent 29%),
+        conic-gradient(from 90deg, rgba(200, 135, 82, 0.5), rgba(143, 163, 131, 0.25), rgba(255, 248, 237, 0.16), rgba(200, 135, 82, 0.5));
+      border-radius: 50%;
+      filter: blur(0.2px);
+      z-index: -1;
+    }
+
+    .hero::after {
+      content: "☕";
+      position: absolute;
+      right: 48px;
+      bottom: 20px;
+      font-size: clamp(5rem, 11vw, 10rem);
+      opacity: 0.12;
+      z-index: -1;
+      transform: rotate(-8deg);
+    }
+
+    .hero-topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 248, 237, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 248, 237, 0.08);
+      color: rgba(255, 248, 237, 0.88);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero h1 {
+      margin: 24px 0 12px;
+      max-width: 760px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 6vw, 5.9rem);
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: rgba(255, 248, 237, 0.76);
+      font-size: clamp(1rem, 1.7vw, 1.24rem);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease, opacity 180ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--copper), #e2aa73);
+      color: #24160f;
+      box-shadow: 0 14px 34px rgba(200, 135, 82, 0.35);
+    }
+
+    .btn-dark {
+      background: var(--espresso);
+      color: var(--cream);
+      box-shadow: 0 12px 30px rgba(36, 22, 15, 0.25);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 248, 237, 0.12);
+      color: var(--cream);
+      border: 1px solid rgba(255, 248, 237, 0.18);
+    }
+
+    .btn-subtle {
+      background: rgba(74, 47, 35, 0.08);
+      color: var(--mocha);
+      border: 1px solid rgba(74, 47, 35, 0.09);
+    }
+
+    .btn-danger {
+      background: rgba(183, 82, 70, 0.13);
+      color: #7d3028;
+      border: 1px solid rgba(183, 82, 70, 0.2);
+    }
+
+    .toolbar {
+      margin: 20px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255, 248, 237, 0.7);
+      border: 1px solid rgba(74, 47, 35, 0.08);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .search-wrap span {
+      opacity: 0.58;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(74, 47, 35, 0.16);
+      background: rgba(255, 248, 237, 0.82);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      font: inherit;
+      outline: none;
+      transition: border 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(200, 135, 82, 0.75);
+      box-shadow: var(--ring);
+      background: rgba(255, 252, 246, 0.98);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .search-wrap input {
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      min-height: 48px;
+    }
+
+    .search-wrap input:focus {
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(74, 47, 35, 0.09);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid rgba(74, 47, 35, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-header h2,
+    .panel-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(74, 47, 35, 0.08);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .recipe-list {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      max-height: 780px;
+      overflow: auto;
+    }
+
+    .recipe-card {
+      position: relative;
+      text-align: left;
+      border: 1px solid rgba(74, 47, 35, 0.08);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(255, 248, 237, 0.96), rgba(255, 248, 237, 0.73)),
+        radial-gradient(circle at right top, rgba(200, 135, 82, 0.18), transparent 16rem);
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 170ms ease, border 170ms ease, box-shadow 170ms ease, background 170ms ease;
+      overflow: hidden;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(36, 22, 15, 0.12);
+    }
+
+    .recipe-card.active {
+      border-color: rgba(200, 135, 82, 0.65);
+      box-shadow: 0 0 0 4px rgba(200, 135, 82, 0.16), 0 18px 42px rgba(36, 22, 15, 0.16);
+      background:
+        linear-gradient(135deg, rgba(255, 248, 237, 0.99), rgba(248, 239, 226, 0.92)),
+        radial-gradient(circle at right top, rgba(200, 135, 82, 0.24), transparent 16rem);
+    }
+
+    .recipe-card h3 {
+      margin: 8px 0 8px;
+      font-size: 1.04rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .recipe-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: rgba(74, 47, 35, 0.08);
+      color: var(--mocha);
+    }
+
+    .tag.hot {
+      background: rgba(200, 135, 82, 0.18);
+      color: #86542f;
+    }
+
+    .tag.cold {
+      background: rgba(143, 163, 131, 0.22);
+      color: #526847;
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .workspace {
+      padding: 20px;
+    }
+
+    .title-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      color: var(--espresso);
+    }
+
+    .recipe-subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.5;
+    }
+
+    .mode-badge {
+      align-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 13px;
+      background: rgba(36, 22, 15, 0.92);
+      color: var(--cream);
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(36, 22, 15, 0.18);
+    }
+
+    .calc-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+    }
+
+    .calculator {
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(145deg, rgba(50, 31, 23, 0.97), rgba(36, 22, 15, 0.98)),
+        radial-gradient(circle at 80% 20%, rgba(200, 135, 82, 0.4), transparent 26rem);
+      color: var(--cream);
+      box-shadow: 0 24px 70px rgba(36, 22, 15, 0.27);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 248, 237, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.26;
+      z-index: -1;
+    }
+
+    .calculator-inner {
+      padding: 20px;
+    }
+
+    .scale-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 248, 237, 0.08);
+      border: 1px solid rgba(255, 248, 237, 0.1);
+      margin-bottom: 18px;
+    }
+
+    .scale-tabs button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      padding: 11px 12px;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 248, 237, 0.66);
+      font-weight: 900;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .scale-tabs button.active {
+      background: var(--cream);
+      color: var(--espresso);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: inherit;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      opacity: 0.72;
+    }
+
+    .calculator label {
+      color: rgba(255, 248, 237, 0.86);
+    }
+
+    .calculator input,
+    .calculator select {
+      background: rgba(255, 248, 237, 0.1);
+      border-color: rgba(255, 248, 237, 0.16);
+      color: var(--cream);
+      font-weight: 800;
+    }
+
+    .calculator select option {
+      color: #24160f;
+      background: #fff8ed;
+    }
+
+    .calculator input:focus,
+    .calculator select:focus {
+      background: rgba(255, 248, 237, 0.16);
+      box-shadow: 0 0 0 4px rgba(200, 135, 82, 0.25);
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .calculator .hint {
+      color: rgba(255, 248, 237, 0.58);
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: rgba(255, 248, 237, 0.09);
+      border: 1px solid rgba(255, 248, 237, 0.12);
+      min-height: 108px;
+    }
+
+    .result-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(200, 135, 82, 0.32), rgba(255, 248, 237, 0.08));
+    }
+
+    .result-label {
+      display: block;
+      color: rgba(255, 248, 237, 0.66);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-value {
+      display: block;
+      margin-top: 6px;
+      color: var(--cream);
+      font-weight: 950;
+      letter-spacing: -0.055em;
+      font-size: clamp(2rem, 4.5vw, 3.7rem);
+      line-height: 0.9;
+    }
+
+    .result-unit {
+      font-size: 0.92rem;
+      letter-spacing: 0;
+      margin-left: 3px;
+      opacity: 0.72;
+    }
+
+    .mini-value {
+      font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+    }
+
+    .ratio-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ratio-chip {
+      border-radius: 999px;
+      padding: 9px 11px;
+      background: rgba(255, 248, 237, 0.09);
+      color: rgba(255, 248, 237, 0.76);
+      border: 1px solid rgba(255, 248, 237, 0.12);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      background: rgba(74, 47, 35, 0.06);
+      border: 1px solid rgba(74, 47, 35, 0.08);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 900;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      color: var(--espresso);
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      align-items: start;
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      background: rgba(255, 248, 237, 0.74);
+      border: 1px solid rgba(74, 47, 35, 0.08);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(200, 135, 82, 0.17);
+      color: #86542f;
+      font-weight: 950;
+    }
+
+    .step h4 {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.38;
+    }
+
+    .edit-panel {
+      padding: 20px;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--espresso);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      color: rgba(36, 22, 15, 0.58);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      max-width: min(420px, calc(100% - 40px));
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(36, 22, 15, 0.94);
+      color: var(--cream);
+      box-shadow: 0 18px 44px rgba(36, 22, 15, 0.3);
+      transform: translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 180ms ease, opacity 180ms ease;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    @media (max-width: 1060px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .recipe-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell {
+        width: min(100% - 20px, 1480px);
+        padding-top: 10px;
+      }
+
+      .hero {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar .hero-actions {
+        margin-top: 0;
+      }
+
+      .title-row,
+      .calc-grid,
+      .form-grid,
+      .edit-grid,
+      .result-card.featured {
+        grid-template-columns: 1fr;
+      }
+
+      .results,
+      .stats,
+      .recipe-list {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-badge {
+        justify-self: start;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      body::before,
+      .hero,
+      .toolbar,
+      .sidebar,
+      .edit-panel,
+      .footer-note,
+      .toast {
+        display: none !important;
+      }
+
+      .app-shell {
+        width: 100%;
+        padding: 0;
+      }
+
+      .layout,
+      .calc-grid {
+        display: block;
+      }
+
+      .panel,
+      .calculator {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+      }
+
+      .calculator {
+        color: #222;
+        background: #fff;
+      }
+
+      .calculator input,
+      .calculator select,
+      .scale-tabs {
+        display: none;
+      }
+
+      .result-label,
+      .result-value,
+      .calculator .hint,
+      .ratio-chip {
+        color: #222;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-topline">Recipe scaling · Brew notes · Iced & hot coffee</div>
+      <h1>Coffee Recipe Studio</h1>
+      <p>Scale café-style recipes by total water input or coffee dose. Save hot brews, flash-chilled iced pour-overs, immersion methods, espresso-style notes, and whatever else belongs on your coffee bar.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="newRecipeBtn">＋ New recipe</button>
+        <button class="btn btn-ghost" id="exportBtn">Export recipes</button>
+        <button class="btn btn-ghost" id="importBtn">Import</button>
+        <button class="btn btn-ghost" id="printBtn">Print card</button>
+        <input class="file-input" type="file" id="importFile" accept="application/json" />
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search recipes, brewers, tasting notes..." />
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-subtle" id="duplicateBtn">Duplicate selected</button>
+        <button class="btn btn-subtle" id="resetBtn">Restore defaults</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel sidebar">
+        <div class="panel-header">
+          <h2>Recipe Library</h2>
+          <span class="pill" id="recipeCount">0 recipes</span>
+        </div>
+        <div class="recipe-list" id="recipeList"></div>
+      </aside>
+
+      <section class="main-grid">
+        <article class="panel workspace">
+          <div class="title-row">
+            <div>
+              <h2 class="recipe-title" id="recipeTitle">Recipe</h2>
+              <p class="recipe-subtitle" id="recipeDescription"></p>
+            </div>
+            <div class="mode-badge" id="modeBadge">Hot</div>
+          </div>
+
+          <div class="calc-grid">
+            <section class="calculator" aria-label="Recipe calculator">
+              <div class="calculator-inner">
+                <div class="scale-tabs">
+                  <button id="scaleByWaterBtn" class="active" type="button">Scale by water</button>
+                  <button id="scaleByCoffeeBtn" type="button">Scale by coffee</button>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field" id="waterField">
+                    <label for="targetWater">Total water input</label>
+                    <input id="targetWater" type="number" min="1" step="1" inputmode="decimal" />
+                    <div class="hint">Total water used for brewing, before grounds retention.</div>
+                  </div>
+
+                  <div class="field hidden" id="coffeeField">
+                    <label for="targetCoffee">Coffee dose</label>
+                    <input id="targetCoffee" type="number" min="1" step="0.1" inputmode="decimal" />
+                    <div class="hint">Coffee dose in grams.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="ratioInput">Brew ratio</label>
+                    <input id="ratioInput" type="number" min="1" step="0.1" inputmode="decimal" />
+                    <div class="hint">Water per 1 g coffee. Example: 16.7.</div>
+                  </div>
+
+                  <div class="field" id="icePercentField">
+                    <label for="icePercent">Ice percentage</label>
+                    <input id="icePercent" type="number" min="0" max="90" step="1" inputmode="decimal" />
+                    <div class="hint">For iced recipes. Ice replaces part of the water.</div>
+                  </div>
+                </div>
+
+                <div class="results">
+                  <div class="result-card featured">
+                    <div>
+                      <span class="result-label">Coffee</span>
+                      <span class="result-value" id="coffeeOut">0<span class="result-unit">g</span></span>
+                    </div>
+                    <div>
+                      <span class="result-label">Brew water</span>
+                      <span class="result-value" id="hotWaterOut">0<span class="result-unit">g</span></span>
+                    </div>
+                    <div>
+                      <span class="result-label">Ice</span>
+                      <span class="result-value" id="iceOut">0<span class="result-unit">g</span></span>
+                    </div>
+                  </div>
+
+                  <div class="result-card">
+                    <span class="result-label">Water input</span>
+                    <span class="result-value mini-value" id="waterOut">0<span class="result-unit">g</span></span>
+                  </div>
+
+                  <div class="result-card">
+                    <span class="result-label">Ratio</span>
+                    <span class="result-value mini-value" id="ratioOut">1:0</span>
+                  </div>
+                </div>
+
+                <div class="ratio-strip" id="ratioStrip"></div>
+              </div>
+            </section>
+
+            <aside class="side-stack">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Brew profile</h3>
+                  <span class="pill" id="methodPill">Method</span>
+                </div>
+                <div class="workspace">
+                  <div class="stats">
+                    <div class="stat">
+                      <span>Grind</span>
+                      <strong id="grindStat">—</strong>
+                    </div>
+                    <div class="stat">
+                      <span>Temperature</span>
+                      <strong id="tempStat">—</strong>
+                    </div>
+                    <div class="stat">
+                      <span>Time</span>
+                      <strong id="timeStat">—</strong>
+                    </div>
+                    <div class="stat">
+                      <span>Style</span>
+                      <strong id="styleStat">—</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Scaled recipe steps</h3>
+                  <span class="pill" id="stepCount">0 steps</span>
+                </div>
+                <div class="workspace">
+                  <div class="steps" id="steps"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <article class="panel edit-panel" id="editPanel">
+          <div class="panel-header" style="padding: 0 0 14px; margin-bottom: 16px;">
+            <h3>Edit selected recipe</h3>
+            <span class="pill">Autosaves locally</span>
+          </div>
+
+          <div class="edit-grid">
+            <div class="field">
+              <label for="editName">Recipe name</label>
+              <input id="editName" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="editMethod">Method</label>
+              <input id="editMethod" type="text" placeholder="V60, Kalita, AeroPress..." />
+            </div>
+
+            <div class="field">
+              <label for="editType">Recipe type</label>
+              <select id="editType">
+                <option value="hot">Hot</option>
+                <option value="cold">Iced / flash brew</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="editDefaultWater">Default water input</label>
+              <input id="editDefaultWater" type="number" min="1" step="1" />
+            </div>
+
+            <div class="field">
+              <label for="editRatio">Ratio</label>
+              <input id="editRatio" type="number" min="1" step="0.1" />
+            </div>
+
+            <div class="field">
+              <label for="editIce">Ice %</label>
+              <input id="editIce" type="number" min="0" max="90" step="1" />
+            </div>
+
+            <div class="field">
+              <label for="editGrind">Grind</label>
+              <input id="editGrind" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="editTemp">Temperature</label>
+              <input id="editTemp" type="text" />
+            </div>
+
+            <div class="field">
+              <label for="editTime">Brew time</label>
+              <input id="editTime" type="text" />
+            </div>
+
+            <div class="field full">
+              <label for="editDescription">Description / tasting notes</label>
+              <textarea id="editDescription"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="editSteps">Steps</label>
+              <textarea id="editSteps" placeholder="One step per line. Use {coffee}, {water}, {brewWater}, {ice}, {bloom}, or {remainingBrewWater} as variables."></textarea>
+              <div class="hint">Variables update automatically when the recipe is scaled. Water means input water, not brewed liquid after grounds retention.</div>
+            </div>
+          </div>
+
+          <div class="edit-actions">
+            <button class="btn btn-dark" id="saveRecipeBtn">Save changes</button>
+            <button class="btn btn-subtle" id="revertBtn">Revert fields</button>
+            <button class="btn btn-danger" id="deleteRecipeBtn">Delete recipe</button>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <p class="footer-note">Recipes are saved in this browser using localStorage. Export a JSON backup if you want to move them to another machine.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "coffeeRecipeStudio.v1";
+
+    const defaultRecipes = [
+      {
+        id: crypto.randomUUID(),
+        name: "Classic V60 Pour Over",
+        type: "hot",
+        method: "V60",
+        description: "A clean, balanced hot pour-over for daily brewing. Good for washed coffees, light roasts, and cups where clarity matters.",
+        ratio: 16.7,
+        defaultWater: 500,
+        icePercent: 0,
+        grind: "Medium-fine",
+        temp: "94–99°C",
+        time: "2:45–3:30",
+        steps: [
+          "Dose {coffee} g coffee and rinse the paper filter.",
+          "Bloom with {bloom} g water for 35–45 seconds.",
+          "Pour steadily in pulses until the scale reaches {brewWater} g.",
+          "Swirl gently, let drain, and use {water} g total brew water before grounds retention."
+        ]
+      },
+      {
+        id: crypto.randomUUID(),
+        name: "Iced Flash Pour Over",
+        type: "cold",
+        method: "V60 / flat-bottom dripper",
+        description: "Japanese-style iced filter coffee. Brew hot over ice so the coffee chills immediately while keeping aromatics bright.",
+        ratio: 16,
+        defaultWater: 800,
+        icePercent: 40,
+        grind: "Slightly finer than hot pour-over",
+        temp: "95–100°C",
+        time: "2:30–3:30",
+        steps: [
+          "Place {ice} g ice in the server.",
+          "Dose {coffee} g coffee and use a slightly finer grind than normal.",
+          "Bloom with {bloom} g hot water and swirl to wet all grounds.",
+          "Continue pouring until the brew water total reaches {brewWater} g.",
+          "Swirl the server until most ice has melted. Total water input is {water} g before grounds retention."
+        ]
+      },
+      {
+        id: crypto.randomUUID(),
+        name: "Immersion Brewer",
+        type: "hot",
+        method: "Clever / Hario Switch",
+        description: "A forgiving immersion recipe with a sweet cup, round body, and less dependence on pour technique.",
+        ratio: 15.5,
+        defaultWater: 465,
+        icePercent: 0,
+        grind: "Medium",
+        temp: "93–97°C",
+        time: "3:00–4:00",
+        steps: [
+          "Add {brewWater} g water first, then add {coffee} g coffee.",
+          "Stir gently until no dry pockets remain.",
+          "Steep for 2:30, then break the crust with a light stir.",
+          "Release and drain. Total brew water input is {water} g before grounds retention."
+        ]
+      },
+      {
+        id: crypto.randomUUID(),
+        name: "Cold Brew Concentrate",
+        type: "cold",
+        method: "Immersion",
+        description: "A strong cold brew concentrate for milk drinks or dilution over ice. This uses cold water rather than hot brewing.",
+        ratio: 8,
+        defaultWater: 800,
+        icePercent: 0,
+        grind: "Coarse",
+        temp: "Room temp / fridge",
+        time: "12–18 hours",
+        steps: [
+          "Combine {coffee} g coarse coffee with {brewWater} g water.",
+          "Stir until all grounds are saturated.",
+          "Steep covered for 12–18 hours.",
+          "Filter slowly. Dilute concentrate to taste with water, milk, or ice."
+        ]
+      }
+    ];
+
+    let recipes = [];
+    let selectedId = null;
+    let scaleMode = "water";
+    let currentSearch = "";
+
+    const els = {
+      recipeList: document.getElementById("recipeList"),
+      recipeCount: document.getElementById("recipeCount"),
+      searchInput: document.getElementById("searchInput"),
+      recipeTitle: document.getElementById("recipeTitle"),
+      recipeDescription: document.getElementById("recipeDescription"),
+      modeBadge: document.getElementById("modeBadge"),
+      methodPill: document.getElementById("methodPill"),
+      grindStat: document.getElementById("grindStat"),
+      tempStat: document.getElementById("tempStat"),
+      timeStat: document.getElementById("timeStat"),
+      styleStat: document.getElementById("styleStat"),
+      steps: document.getElementById("steps"),
+      stepCount: document.getElementById("stepCount"),
+      targetWater: document.getElementById("targetWater"),
+      targetCoffee: document.getElementById("targetCoffee"),
+      ratioInput: document.getElementById("ratioInput"),
+      icePercent: document.getElementById("icePercent"),
+      icePercentField: document.getElementById("icePercentField"),
+      coffeeOut: document.getElementById("coffeeOut"),
+      hotWaterOut: document.getElementById("hotWaterOut"),
+      iceOut: document.getElementById("iceOut"),
+      waterOut: document.getElementById("waterOut"),
+      ratioOut: document.getElementById("ratioOut"),
+      ratioStrip: document.getElementById("ratioStrip"),
+      waterField: document.getElementById("waterField"),
+      coffeeField: document.getElementById("coffeeField"),
+      scaleByWaterBtn: document.getElementById("scaleByWaterBtn"),
+      scaleByCoffeeBtn: document.getElementById("scaleByCoffeeBtn"),
+      editName: document.getElementById("editName"),
+      editMethod: document.getElementById("editMethod"),
+      editType: document.getElementById("editType"),
+      editDefaultWater: document.getElementById("editDefaultWater"),
+      editRatio: document.getElementById("editRatio"),
+      editIce: document.getElementById("editIce"),
+      editGrind: document.getElementById("editGrind"),
+      editTemp: document.getElementById("editTemp"),
+      editTime: document.getElementById("editTime"),
+      editDescription: document.getElementById("editDescription"),
+      editSteps: document.getElementById("editSteps"),
+      saveRecipeBtn: document.getElementById("saveRecipeBtn"),
+      revertBtn: document.getElementById("revertBtn"),
+      deleteRecipeBtn: document.getElementById("deleteRecipeBtn"),
+      newRecipeBtn: document.getElementById("newRecipeBtn"),
+      duplicateBtn: document.getElementById("duplicateBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      exportBtn: document.getElementById("exportBtn"),
+      importBtn: document.getElementById("importBtn"),
+      importFile: document.getElementById("importFile"),
+      printBtn: document.getElementById("printBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    function loadRecipes() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) {
+        recipes = structuredClone(defaultRecipes);
+        selectedId = recipes[1].id;
+        saveRecipes();
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(stored);
+        recipes = Array.isArray(parsed.recipes) ? parsed.recipes : structuredClone(defaultRecipes);
+        selectedId = parsed.selectedId && recipes.some(r => r.id === parsed.selectedId)
+          ? parsed.selectedId
+          : recipes[0]?.id;
+      } catch {
+        recipes = structuredClone(defaultRecipes);
+        selectedId = recipes[0]?.id;
+      }
+    }
+
+    function saveRecipes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ recipes, selectedId }));
+    }
+
+    function selectedRecipe() {
+      return recipes.find(r => r.id === selectedId) || recipes[0];
+    }
+
+    function getDefaultWater(recipe) {
+      return Math.max(1, Number(recipe?.defaultWater ?? recipe?.defaultYield) || 500);
+    }
+
+    function grams(value) {
+      const rounded = Math.round((Number(value) || 0) * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, Number(value) || 0));
+    }
+
+    function getCalc(recipe = selectedRecipe()) {
+      const ratio = Math.max(1, Number(els.ratioInput.value) || recipe.ratio || 16);
+      const isIced = recipe.type === "cold" && Number(els.icePercent.value) > 0;
+      const icePct = isIced ? clamp(els.icePercent.value, 0, 90) / 100 : 0;
+
+      let waterInput;
+      let coffee;
+
+      if (scaleMode === "coffee") {
+        coffee = Math.max(1, Number(els.targetCoffee.value) || 1);
+        waterInput = coffee * ratio;
+      } else {
+        waterInput = Math.max(1, Number(els.targetWater.value) || getDefaultWater(recipe));
+        coffee = waterInput / ratio;
+      }
+
+      const ice = isIced ? waterInput * icePct : 0;
+      const hotWater = waterInput - ice;
+      const bloom = Math.min(hotWater, coffee * 2.5);
+      const remainingHotWater = Math.max(0, hotWater - bloom);
+
+      return {
+        ratio,
+        icePct,
+        waterInput,
+        coffee,
+        hotWater,
+        ice,
+        bloom,
+        remainingHotWater
+      };
+    }
+
+    function valueHtml(value, unit = "g", className = "") {
+      return `${grams(value)}<span class="result-unit">${unit}</span>`;
+    }
+
+    function interpolateStep(text, calc) {
+      return String(text)
+        .replaceAll("{coffee}", grams(calc.coffee))
+        .replaceAll("{water}", grams(calc.waterInput))
+        .replaceAll("{yield}", grams(calc.waterInput))
+        .replaceAll("{brewWater}", grams(calc.hotWater))
+        .replaceAll("{hotWater}", grams(calc.hotWater))
+        .replaceAll("{ice}", grams(calc.ice))
+        .replaceAll("{bloom}", grams(calc.bloom))
+        .replaceAll("{remainingBrewWater}", grams(calc.remainingHotWater))
+        .replaceAll("{remainingHotWater}", grams(calc.remainingHotWater))
+        .replaceAll("{ratio}", grams(calc.ratio));
+    }
+
+    function renderRecipeList() {
+      const filtered = recipes.filter(recipe => {
+        const haystack = [
+          recipe.name,
+          recipe.method,
+          recipe.type,
+          recipe.description,
+          recipe.grind,
+          recipe.temp,
+          recipe.time,
+          ...(recipe.steps || [])
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(currentSearch.toLowerCase().trim());
+      });
+
+      els.recipeCount.textContent = `${recipes.length} recipe${recipes.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        els.recipeList.innerHTML = `
+          <div class="empty-state">
+            <strong>No matching recipes</strong>
+            Try a different search or create a new recipe.
+          </div>
+        `;
+        return;
+      }
+
+      els.recipeList.innerHTML = filtered.map(recipe => `
+        <button class="recipe-card ${recipe.id === selectedId ? "active" : ""}" data-id="${recipe.id}" type="button">
+          <div class="card-meta">
+            <span class="tag ${recipe.type === "cold" ? "cold" : "hot"}">${recipe.type === "cold" ? "Iced" : "Hot"}</span>
+            <span class="tag">${recipe.method || "Method"}</span>
+          </div>
+          <h3>${escapeHtml(recipe.name)}</h3>
+          <p>1:${grams(recipe.ratio)} · ${getDefaultWater(recipe)} g water${recipe.type === "cold" && recipe.icePercent > 0 ? ` · ${recipe.icePercent}% ice` : ""}</p>
+        </button>
+      `).join("");
+
+      els.recipeList.querySelectorAll(".recipe-card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedId = card.dataset.id;
+          const recipe = selectedRecipe();
+          els.targetWater.value = getDefaultWater(recipe);
+          els.targetCoffee.value = grams((getDefaultWater(recipe)) / (recipe.ratio || 16));
+          els.ratioInput.value = recipe.ratio;
+          els.icePercent.value = recipe.icePercent || 0;
+          saveRecipes();
+          render();
+        });
+      });
+    }
+
+    function renderMain() {
+      const recipe = selectedRecipe();
+      if (!recipe) return;
+
+      const calc = getCalc(recipe);
+
+      els.recipeTitle.textContent = recipe.name;
+      els.recipeDescription.textContent = recipe.description || "";
+      els.modeBadge.textContent = recipe.type === "cold" ? "❄ Iced / cold" : "☕ Hot";
+      els.methodPill.textContent = recipe.method || "Method";
+      els.grindStat.textContent = recipe.grind || "—";
+      els.tempStat.textContent = recipe.temp || "—";
+      els.timeStat.textContent = recipe.time || "—";
+      els.styleStat.textContent = recipe.type === "cold" ? "Cold" : "Hot";
+
+      els.icePercentField.classList.toggle("hidden", recipe.type !== "cold");
+
+      els.coffeeOut.innerHTML = valueHtml(calc.coffee);
+      els.hotWaterOut.innerHTML = valueHtml(calc.hotWater);
+      els.iceOut.innerHTML = valueHtml(calc.ice);
+      els.waterOut.innerHTML = valueHtml(calc.waterInput);
+      els.ratioOut.textContent = `1:${grams(calc.ratio)}`;
+
+      const waterLabel = recipe.type === "cold" && calc.ice > 0 ? "total water input" : "brew water input";
+      els.ratioStrip.innerHTML = `
+        <span class="ratio-chip">${grams(calc.coffee)} g coffee</span>
+        <span class="ratio-chip">${grams(calc.waterInput)} g ${waterLabel}</span>
+        <span class="ratio-chip">${grams(calc.bloom)} g bloom</span>
+        <span class="ratio-chip">${grams(calc.remainingHotWater)} g after bloom</span>
+        ${recipe.type === "cold" ? `<span class="ratio-chip">${grams(calc.icePct * 100)}% ice split</span>` : ""}
+      `;
+
+      const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+      els.stepCount.textContent = `${steps.length} step${steps.length === 1 ? "" : "s"}`;
+      els.steps.innerHTML = steps.map((step, index) => {
+        const parsed = interpolateStep(step, calc);
+        const [maybeTitle, ...rest] = parsed.split(": ");
+        const hasTitle = rest.length > 0 && maybeTitle.length < 38;
+
+        return `
+          <div class="step">
+            <div class="step-num">${index + 1}</div>
+            <div>
+              <h4>${hasTitle ? escapeHtml(maybeTitle) : `Step ${index + 1}`}</h4>
+              <p>${escapeHtml(hasTitle ? rest.join(": ") : parsed)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEditor() {
+      const recipe = selectedRecipe();
+      if (!recipe) return;
+
+      els.editName.value = recipe.name || "";
+      els.editMethod.value = recipe.method || "";
+      els.editType.value = recipe.type || "hot";
+      els.editDefaultWater.value = getDefaultWater(recipe);
+      els.editRatio.value = recipe.ratio || 16;
+      els.editIce.value = recipe.icePercent || 0;
+      els.editGrind.value = recipe.grind || "";
+      els.editTemp.value = recipe.temp || "";
+      els.editTime.value = recipe.time || "";
+      els.editDescription.value = recipe.description || "";
+      els.editSteps.value = Array.isArray(recipe.steps) ? recipe.steps.join("\n") : "";
+    }
+
+    function renderScaleMode() {
+      const byWater = scaleMode === "water";
+      els.scaleByWaterBtn.classList.toggle("active", byWater);
+      els.scaleByCoffeeBtn.classList.toggle("active", !byWater);
+      els.waterField.classList.toggle("hidden", !byWater);
+      els.coffeeField.classList.toggle("hidden", byWater);
+    }
+
+    function render() {
+      renderRecipeList();
+      renderScaleMode();
+      renderMain();
+      renderEditor();
+    }
+
+    function syncCalculatorFromRecipe(recipe = selectedRecipe()) {
+      if (!recipe) return;
+      els.targetWater.value = getDefaultWater(recipe);
+      els.targetCoffee.value = grams((getDefaultWater(recipe)) / (recipe.ratio || 16));
+      els.ratioInput.value = recipe.ratio || 16;
+      els.icePercent.value = recipe.icePercent || 0;
+    }
+
+    function saveSelectedFromEditor() {
+      const recipe = selectedRecipe();
+      if (!recipe) return;
+
+      recipe.name = els.editName.value.trim() || "Untitled coffee recipe";
+      recipe.method = els.editMethod.value.trim() || "Custom";
+      recipe.type = els.editType.value;
+      recipe.defaultWater = Math.max(1, Number(els.editDefaultWater.value) || 500);
+      delete recipe.defaultYield;
+      recipe.ratio = Math.max(1, Number(els.editRatio.value) || 16);
+      recipe.icePercent = recipe.type === "cold" ? clamp(els.editIce.value, 0, 90) : 0;
+      recipe.grind = els.editGrind.value.trim();
+      recipe.temp = els.editTemp.value.trim();
+      recipe.time = els.editTime.value.trim();
+      recipe.description = els.editDescription.value.trim();
+      recipe.steps = els.editSteps.value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      syncCalculatorFromRecipe(recipe);
+      saveRecipes();
+      render();
+      showToast("Recipe saved.");
+    }
+
+    function newRecipe() {
+      const recipe = {
+        id: crypto.randomUUID(),
+        name: "New Coffee Recipe",
+        type: "hot",
+        method: "Custom brewer",
+        description: "Describe the cup profile, roast level, or when this recipe works best.",
+        ratio: 16,
+        defaultWater: 400,
+        icePercent: 0,
+        grind: "Medium",
+        temp: "94–98°C",
+        time: "3:00",
+        steps: [
+          "Dose {coffee} g coffee.",
+          "Bloom with {bloom} g water.",
+          "Continue brewing until the scale reaches {brewWater} g.",
+          "Use {water} g total brew water before grounds retention."
+        ]
+      };
+
+      recipes.unshift(recipe);
+      selectedId = recipe.id;
+      syncCalculatorFromRecipe(recipe);
+      saveRecipes();
+      render();
+      showToast("New recipe created.");
+    }
+
+    function duplicateSelected() {
+      const recipe = selectedRecipe();
+      if (!recipe) return;
+
+      const copy = structuredClone(recipe);
+      copy.id = crypto.randomUUID();
+      copy.name = `${recipe.name} copy`;
+      recipes.unshift(copy);
+      selectedId = copy.id;
+      syncCalculatorFromRecipe(copy);
+      saveRecipes();
+      render();
+      showToast("Recipe duplicated.");
+    }
+
+    function deleteSelected() {
+      if (recipes.length <= 1) {
+        showToast("Keep at least one recipe in the library.");
+        return;
+      }
+
+      const recipe = selectedRecipe();
+      const confirmed = confirm(`Delete “${recipe.name}”?`);
+      if (!confirmed) return;
+
+      recipes = recipes.filter(r => r.id !== selectedId);
+      selectedId = recipes[0]?.id;
+      syncCalculatorFromRecipe(selectedRecipe());
+      saveRecipes();
+      render();
+      showToast("Recipe deleted.");
+    }
+
+    function restoreDefaults() {
+      const confirmed = confirm("Restore the default recipe set? This replaces your current local recipes.");
+      if (!confirmed) return;
+
+      recipes = structuredClone(defaultRecipes).map(recipe => ({ ...recipe, id: crypto.randomUUID() }));
+      selectedId = recipes[1]?.id || recipes[0]?.id;
+      syncCalculatorFromRecipe(selectedRecipe());
+      saveRecipes();
+      render();
+      showToast("Default recipes restored.");
+    }
+
+    function exportRecipes() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), recipes }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "coffee-recipes.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Recipes exported.");
+    }
+
+    function importRecipes(file) {
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = event => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          const imported = Array.isArray(parsed) ? parsed : parsed.recipes;
+          if (!Array.isArray(imported)) throw new Error("Invalid recipe file.");
+
+          const cleaned = imported.map(recipe => ({
+            id: crypto.randomUUID(),
+            name: String(recipe.name || "Imported recipe"),
+            type: recipe.type === "cold" ? "cold" : "hot",
+            method: String(recipe.method || "Custom"),
+            description: String(recipe.description || ""),
+            ratio: Math.max(1, Number(recipe.ratio) || 16),
+            defaultWater: getDefaultWater(recipe),
+            icePercent: clamp(recipe.icePercent || 0, 0, 90),
+            grind: String(recipe.grind || ""),
+            temp: String(recipe.temp || ""),
+            time: String(recipe.time || ""),
+            steps: Array.isArray(recipe.steps) ? recipe.steps.map(String) : []
+          }));
+
+          recipes = cleaned;
+          selectedId = recipes[0]?.id;
+          syncCalculatorFromRecipe(selectedRecipe());
+          saveRecipes();
+          render();
+          showToast("Recipes imported.");
+        } catch (error) {
+          showToast("Could not import that JSON file.");
+        }
+      };
+
+      reader.readAsText(file);
+      els.importFile.value = "";
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => els.toast.classList.remove("show"), 2200);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function bindEvents() {
+      els.searchInput.addEventListener("input", event => {
+        currentSearch = event.target.value;
+        renderRecipeList();
+      });
+
+      els.scaleByWaterBtn.addEventListener("click", () => {
+        scaleMode = "water";
+        renderScaleMode();
+        renderMain();
+      });
+
+      els.scaleByCoffeeBtn.addEventListener("click", () => {
+        const calc = getCalc();
+        els.targetCoffee.value = grams(calc.coffee);
+        scaleMode = "coffee";
+        renderScaleMode();
+        renderMain();
+      });
+
+      [els.targetWater, els.targetCoffee, els.ratioInput, els.icePercent].forEach(input => {
+        input.addEventListener("input", renderMain);
+      });
+
+      els.saveRecipeBtn.addEventListener("click", saveSelectedFromEditor);
+      els.revertBtn.addEventListener("click", () => {
+        renderEditor();
+        showToast("Editor fields reverted.");
+      });
+      els.deleteRecipeBtn.addEventListener("click", deleteSelected);
+      els.newRecipeBtn.addEventListener("click", newRecipe);
+      els.duplicateBtn.addEventListener("click", duplicateSelected);
+      els.resetBtn.addEventListener("click", restoreDefaults);
+      els.exportBtn.addEventListener("click", exportRecipes);
+      els.importBtn.addEventListener("click", () => els.importFile.click());
+      els.importFile.addEventListener("change", event => importRecipes(event.target.files[0]));
+      els.printBtn.addEventListener("click", () => window.print());
+
+      document.addEventListener("keydown", event => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+          event.preventDefault();
+          saveSelectedFromEditor();
+        }
+      });
+    }
+
+    loadRecipes();
+    bindEvents();
+    syncCalculatorFromRecipe(selectedRecipe());
+    render();
+  </script>
+</body>
+</html>
